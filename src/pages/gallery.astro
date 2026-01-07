@@ -1,0 +1,272 @@
+---
+import Layout from '../layouts/Layout.astro';
+import TextReveal from '../components/animations/TextReveal.astro';
+import Lightbox from '../components/Lightbox.astro';
+
+// Placeholder gallery data - in production, this would come from content collections
+const artworks = [
+  {
+    id: 'ethereal-light-i',
+    title: 'Ethereal Light I',
+    image: 'https://images.unsplash.com/photo-1541961017774-22349e4a1262?w=1200&q=80',
+    thumbnail: 'https://images.unsplash.com/photo-1541961017774-22349e4a1262?w=600&q=80',
+    category: 'Oil on Canvas',
+    year: '2024',
+    dimensions: '36 x 48 inches',
+    available: true
+  },
+  {
+    id: 'silent-reflections',
+    title: 'Silent Reflections',
+    image: 'https://images.unsplash.com/photo-1578926288207-a90a5366759d?w=1200&q=80',
+    thumbnail: 'https://images.unsplash.com/photo-1578926288207-a90a5366759d?w=600&q=80',
+    category: 'Mixed Media',
+    year: '2024',
+    dimensions: '24 x 36 inches',
+    available: false
+  },
+  {
+    id: 'whispers-of-dawn',
+    title: 'Whispers of Dawn',
+    image: 'https://images.unsplash.com/photo-1579783902614-a3fb3927b6a5?w=1200&q=80',
+    thumbnail: 'https://images.unsplash.com/photo-1579783902614-a3fb3927b6a5?w=600&q=80',
+    category: 'Watercolor',
+    year: '2023',
+    dimensions: '18 x 24 inches',
+    available: true
+  },
+  {
+    id: 'fragments-of-memory',
+    title: 'Fragments of Memory',
+    image: 'https://images.unsplash.com/photo-1547826039-bfc35e0f1ea8?w=1200&q=80',
+    thumbnail: 'https://images.unsplash.com/photo-1547826039-bfc35e0f1ea8?w=600&q=80',
+    category: 'Oil on Canvas',
+    year: '2023',
+    dimensions: '30 x 40 inches',
+    available: true
+  },
+  {
+    id: 'urban-solitude',
+    title: 'Urban Solitude',
+    image: 'https://images.unsplash.com/photo-1513364776144-60967b0f800f?w=1200&q=80',
+    thumbnail: 'https://images.unsplash.com/photo-1513364776144-60967b0f800f?w=600&q=80',
+    category: 'Acrylic',
+    year: '2023',
+    dimensions: '40 x 50 inches',
+    available: false
+  },
+  {
+    id: 'morning-ritual',
+    title: 'Morning Ritual',
+    image: 'https://images.unsplash.com/photo-1482160549825-59d1b23cb208?w=1200&q=80',
+    thumbnail: 'https://images.unsplash.com/photo-1482160549825-59d1b23cb208?w=600&q=80',
+    category: 'Watercolor',
+    year: '2024',
+    dimensions: '12 x 16 inches',
+    available: true
+  },
+  {
+    id: 'distant-horizons',
+    title: 'Distant Horizons',
+    image: 'https://images.unsplash.com/photo-1549887534-1541e9326642?w=1200&q=80',
+    thumbnail: 'https://images.unsplash.com/photo-1549887534-1541e9326642?w=600&q=80',
+    category: 'Oil on Canvas',
+    year: '2022',
+    dimensions: '48 x 60 inches',
+    available: true
+  },
+  {
+    id: 'inner-landscapes',
+    title: 'Inner Landscapes',
+    image: 'https://images.unsplash.com/photo-1544967082-d9d25d867d66?w=1200&q=80',
+    thumbnail: 'https://images.unsplash.com/photo-1544967082-d9d25d867d66?w=600&q=80',
+    category: 'Mixed Media',
+    year: '2022',
+    dimensions: '24 x 30 inches',
+    available: true
+  },
+  {
+    id: 'autumn-reverie',
+    title: 'Autumn Reverie',
+    image: 'https://images.unsplash.com/photo-1578301978162-7aae4d755744?w=1200&q=80',
+    thumbnail: 'https://images.unsplash.com/photo-1578301978162-7aae4d755744?w=600&q=80',
+    category: 'Acrylic',
+    year: '2024',
+    dimensions: '20 x 24 inches',
+    available: true
+  }
+];
+
+// Get unique categories
+const categories = ['All', ...new Set(artworks.map(a => a.category))];
+---
+
+<Layout
+  title="Gallery | Artist Name"
+  description="Browse the complete collection of contemporary artworks by Artist Name"
+>
+  <!-- Hero Section -->
+  <section class="pt-12 pb-16 lg:pt-20 lg:pb-24">
+    <div class="max-w-7xl mx-auto px-6 lg:px-8">
+      <div class="text-center max-w-3xl mx-auto">
+        <TextReveal as="h1" class="font-serif text-5xl md:text-6xl lg:text-7xl text-near-black mb-6">
+          Gallery
+        </TextReveal>
+        <div class="reveal-fade-up">
+          <p class="text-dark-gray text-lg">
+            A collection of works exploring light, emotion, and the quiet moments
+            that define our experience of the world.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Filter Section -->
+  <section class="pb-8 lg:pb-12">
+    <div class="max-w-7xl mx-auto px-6 lg:px-8">
+      <div class="flex flex-wrap justify-center gap-3">
+        {categories.map((category, index) => (
+          <button
+            class:list={[
+              "filter-btn px-5 py-2 text-sm tracking-wider uppercase transition-all duration-300 border",
+              index === 0
+                ? "bg-near-black text-white border-near-black"
+                : "bg-transparent text-dark-gray border-medium-gray hover:border-near-black hover:text-near-black"
+            ]}
+            data-filter={category === 'All' ? 'all' : category}
+          >
+            {category}
+          </button>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- Gallery Grid -->
+  <section class="pb-24 lg:pb-32">
+    <div class="max-w-7xl mx-auto px-6 lg:px-8">
+      <div id="gallery-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 lg:gap-8">
+        {artworks.map((artwork, index) => (
+          <article
+            class="gallery-item group"
+            data-category={artwork.category}
+            style={`--reveal-delay: ${(index % 6) * 100}ms`}
+            id={artwork.id}
+          >
+            <button
+              class="block w-full text-left"
+              data-lightbox
+              data-lightbox-src={artwork.image}
+              data-lightbox-title={artwork.title}
+              data-lightbox-category={artwork.category}
+              data-lightbox-year={artwork.year}
+            >
+              <!-- Image Container -->
+              <div class="gallery-image-container relative aspect-[4/5] overflow-hidden bg-light-gray">
+                <img
+                  src={artwork.thumbnail}
+                  alt={artwork.title}
+                  class="w-full h-full object-cover transition-transform duration-700 ease-smooth group-hover:scale-105"
+                  loading="lazy"
+                />
+
+                <!-- Hover Overlay -->
+                <div class="absolute inset-0 bg-white/0 group-hover:bg-white/20 transition-colors duration-500 flex items-center justify-center">
+                  <span class="opacity-0 group-hover:opacity-100 transition-opacity duration-500 text-near-black text-sm tracking-wider uppercase bg-white/90 px-4 py-2">
+                    View
+                  </span>
+                </div>
+
+                <!-- Sold Badge -->
+                {!artwork.available && (
+                  <div class="absolute top-4 left-4 px-3 py-1 bg-dark-gray text-white text-xs tracking-wider uppercase">
+                    Sold
+                  </div>
+                )}
+              </div>
+
+              <!-- Artwork Info -->
+              <div class="mt-4 space-y-1">
+                <h2 class="font-serif text-xl text-near-black group-hover:text-charcoal transition-colors duration-300">
+                  {artwork.title}
+                </h2>
+                <p class="text-sm text-dark-gray">
+                  {artwork.category} · {artwork.year}
+                </p>
+                <p class="text-xs text-dark-gray">
+                  {artwork.dimensions}
+                </p>
+              </div>
+            </button>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <Lightbox />
+</Layout>
+
+<style>
+  /* Gallery item reveal animation */
+  .gallery-image-container {
+    clip-path: inset(100% 0 0 0);
+    animation: gallery-reveal 1s cubic-bezier(0.65, 0, 0.35, 1) forwards;
+    animation-delay: var(--reveal-delay);
+  }
+
+  @keyframes gallery-reveal {
+    to {
+      clip-path: inset(0 0 0 0);
+    }
+  }
+
+  /* Filter transition */
+  .gallery-item {
+    transition: opacity 0.5s ease, transform 0.5s ease;
+  }
+
+  .gallery-item.hidden {
+    opacity: 0;
+    transform: scale(0.95);
+    pointer-events: none;
+    position: absolute;
+    visibility: hidden;
+  }
+</style>
+
+<script>
+  function initGalleryFilters() {
+    const filterBtns = document.querySelectorAll('.filter-btn');
+    const galleryItems = document.querySelectorAll('.gallery-item');
+
+    filterBtns.forEach(btn => {
+      btn.addEventListener('click', () => {
+        const filter = (btn as HTMLElement).dataset.filter;
+
+        // Update active button
+        filterBtns.forEach(b => {
+          b.classList.remove('bg-near-black', 'text-white', 'border-near-black');
+          b.classList.add('bg-transparent', 'text-dark-gray', 'border-medium-gray');
+        });
+        btn.classList.remove('bg-transparent', 'text-dark-gray', 'border-medium-gray');
+        btn.classList.add('bg-near-black', 'text-white', 'border-near-black');
+
+        // Filter items
+        galleryItems.forEach(item => {
+          const category = (item as HTMLElement).dataset.category;
+
+          if (filter === 'all' || category === filter) {
+            item.classList.remove('hidden');
+          } else {
+            item.classList.add('hidden');
+          }
+        });
+      });
+    });
+  }
+
+  document.addEventListener('DOMContentLoaded', initGalleryFilters);
+  document.addEventListener('astro:page-load', initGalleryFilters);
+</script>

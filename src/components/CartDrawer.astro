@@ -1,0 +1,240 @@
+---
+
+---
+
+<!-- Cart Drawer Overlay -->
+<div
+  id="cart-overlay"
+  class="fixed inset-0 bg-near-black/50 z-50 opacity-0 pointer-events-none transition-opacity duration-300"
+></div>
+
+<!-- Cart Drawer -->
+<aside
+  id="cart-drawer"
+  class="fixed top-0 right-0 h-full w-full max-w-md bg-white z-50 transform translate-x-full transition-transform duration-500 ease-theatrical shadow-2xl"
+  aria-label="Shopping cart"
+>
+  <div class="flex flex-col h-full">
+    <!-- Header -->
+    <div class="flex items-center justify-between p-6 border-b border-light-gray">
+      <h2 class="font-serif text-2xl text-near-black">Your Cart</h2>
+      <button
+        id="cart-drawer-close"
+        class="p-2 text-dark-gray hover:text-near-black transition-colors duration-300"
+        aria-label="Close cart"
+      >
+        <svg class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+        </svg>
+      </button>
+    </div>
+
+    <!-- Cart Items -->
+    <div id="cart-items" class="flex-1 overflow-y-auto p-6">
+      <!-- Empty state -->
+      <div id="cart-empty" class="flex flex-col items-center justify-center h-full text-center">
+        <svg class="w-16 h-16 text-medium-gray mb-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z" />
+        </svg>
+        <p class="text-dark-gray mb-4">Your cart is empty</p>
+        <a href="/shop" class="btn btn-outline text-sm">
+          Browse Shop
+        </a>
+      </div>
+
+      <!-- Cart items list -->
+      <ul id="cart-items-list" class="space-y-6 hidden">
+        <!-- Items will be dynamically inserted here -->
+      </ul>
+    </div>
+
+    <!-- Footer with totals and checkout -->
+    <div id="cart-footer" class="border-t border-light-gray p-6 hidden">
+      <div class="space-y-4">
+        <!-- Subtotal -->
+        <div class="flex justify-between text-sm">
+          <span class="text-dark-gray">Subtotal</span>
+          <span id="cart-subtotal" class="text-near-black font-medium">$0.00</span>
+        </div>
+
+        <!-- Shipping note -->
+        <p class="text-xs text-dark-gray">
+          Shipping calculated at checkout
+        </p>
+
+        <!-- Checkout Button -->
+        <button
+          id="checkout-btn"
+          class="w-full btn btn-primary"
+        >
+          Checkout
+        </button>
+
+        <!-- Continue Shopping -->
+        <a
+          href="/shop"
+          class="block text-center text-sm text-dark-gray hover:text-near-black transition-colors duration-300"
+        >
+          Continue Shopping
+        </a>
+      </div>
+    </div>
+  </div>
+</aside>
+
+<script>
+  import { getCart, removeFromCart, updateQuantity, formatPrice, type Cart, type CartItem } from '../scripts/cart';
+
+  function initCartDrawer() {
+    const cartToggle = document.getElementById('cart-toggle');
+    const cartDrawer = document.getElementById('cart-drawer');
+    const cartOverlay = document.getElementById('cart-overlay');
+    const cartClose = document.getElementById('cart-drawer-close');
+    const cartEmpty = document.getElementById('cart-empty');
+    const cartItemsList = document.getElementById('cart-items-list');
+    const cartFooter = document.getElementById('cart-footer');
+    const cartSubtotal = document.getElementById('cart-subtotal');
+    const cartCount = document.getElementById('cart-count');
+    const checkoutBtn = document.getElementById('checkout-btn');
+
+    if (!cartDrawer || !cartOverlay) return;
+
+    function openCart() {
+      cartDrawer.classList.remove('translate-x-full');
+      cartOverlay.classList.remove('opacity-0', 'pointer-events-none');
+      document.body.classList.add('overflow-hidden');
+      renderCart();
+    }
+
+    function closeCart() {
+      cartDrawer.classList.add('translate-x-full');
+      cartOverlay.classList.add('opacity-0', 'pointer-events-none');
+      document.body.classList.remove('overflow-hidden');
+    }
+
+    function renderCart() {
+      const cart = getCart();
+      const hasItems = cart.items.length > 0;
+
+      // Toggle empty state vs items
+      cartEmpty?.classList.toggle('hidden', hasItems);
+      cartItemsList?.classList.toggle('hidden', !hasItems);
+      cartFooter?.classList.toggle('hidden', !hasItems);
+
+      // Update cart count in header
+      if (cartCount) {
+        const count = cart.items.reduce((sum, item) => sum + item.quantity, 0);
+        cartCount.textContent = count.toString();
+        cartCount.classList.toggle('opacity-0', count === 0);
+        cartCount.classList.toggle('scale-0', count === 0);
+        cartCount.classList.toggle('opacity-100', count > 0);
+        cartCount.classList.toggle('scale-100', count > 0);
+      }
+
+      // Render items
+      if (cartItemsList && hasItems) {
+        cartItemsList.innerHTML = cart.items.map((item: CartItem) => `
+          <li class="flex gap-4" data-item-id="${item.id}">
+            <div class="w-20 h-20 flex-shrink-0 bg-light-gray overflow-hidden">
+              <img src="${item.image}" alt="${item.title}" class="w-full h-full object-cover" />
+            </div>
+            <div class="flex-1 min-w-0">
+              <h3 class="font-medium text-near-black text-sm truncate">${item.title}</h3>
+              <p class="text-dark-gray text-sm">${formatPrice(item.price)}</p>
+              <div class="flex items-center gap-2 mt-2">
+                <button class="qty-decrease w-6 h-6 border border-medium-gray text-dark-gray hover:border-near-black hover:text-near-black transition-colors duration-200 text-sm">-</button>
+                <span class="text-sm w-6 text-center">${item.quantity}</span>
+                <button class="qty-increase w-6 h-6 border border-medium-gray text-dark-gray hover:border-near-black hover:text-near-black transition-colors duration-200 text-sm">+</button>
+                <button class="remove-item ml-auto text-dark-gray hover:text-red-600 transition-colors duration-200">
+                  <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" />
+                  </svg>
+                </button>
+              </div>
+            </div>
+          </li>
+        `).join('');
+
+        // Add event listeners to quantity buttons
+        cartItemsList.querySelectorAll('.qty-decrease').forEach(btn => {
+          btn.addEventListener('click', (e) => {
+            const li = (e.target as HTMLElement).closest('li');
+            const itemId = li?.dataset.itemId;
+            if (itemId) {
+              const cart = getCart();
+              const item = cart.items.find(i => i.id === itemId);
+              if (item) {
+                updateQuantity(itemId, item.quantity - 1);
+                renderCart();
+              }
+            }
+          });
+        });
+
+        cartItemsList.querySelectorAll('.qty-increase').forEach(btn => {
+          btn.addEventListener('click', (e) => {
+            const li = (e.target as HTMLElement).closest('li');
+            const itemId = li?.dataset.itemId;
+            if (itemId) {
+              const cart = getCart();
+              const item = cart.items.find(i => i.id === itemId);
+              if (item) {
+                updateQuantity(itemId, item.quantity + 1);
+                renderCart();
+              }
+            }
+          });
+        });
+
+        cartItemsList.querySelectorAll('.remove-item').forEach(btn => {
+          btn.addEventListener('click', (e) => {
+            const li = (e.target as HTMLElement).closest('li');
+            const itemId = li?.dataset.itemId;
+            if (itemId) {
+              removeFromCart(itemId);
+              renderCart();
+            }
+          });
+        });
+      }
+
+      // Update subtotal
+      if (cartSubtotal) {
+        cartSubtotal.textContent = formatPrice(cart.total);
+      }
+    }
+
+    // Event listeners
+    cartToggle?.addEventListener('click', openCart);
+    cartClose?.addEventListener('click', closeCart);
+    cartOverlay?.addEventListener('click', closeCart);
+
+    // Close on escape
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && !cartDrawer.classList.contains('translate-x-full')) {
+        closeCart();
+      }
+    });
+
+    // Listen for cart updates
+    window.addEventListener('cart-updated', () => {
+      renderCart();
+    });
+
+    // Checkout button - redirect to Stripe
+    checkoutBtn?.addEventListener('click', async () => {
+      const cart = getCart();
+      if (cart.items.length === 0) return;
+
+      // In production, you'd call your server endpoint to create a Stripe Checkout session
+      // For now, show an alert about setting up Stripe
+      alert('To complete checkout, set up Stripe:\n\n1. Create a Stripe account\n2. Add your API keys to .env\n3. Create a checkout API endpoint\n\nSee the documentation for setup instructions.');
+    });
+
+    // Initial render
+    renderCart();
+  }
+
+  document.addEventListener('DOMContentLoaded', initCartDrawer);
+  document.addEventListener('astro:page-load', initCartDrawer);
+</script>

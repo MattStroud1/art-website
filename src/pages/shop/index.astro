@@ -1,0 +1,247 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import TextReveal from '../../components/animations/TextReveal.astro';
+import ProductCard from '../../components/ProductCard.astro';
+
+// Placeholder products - in production, this would come from content collections or a CMS
+const products = [
+  {
+    id: 'ethereal-light-i-original',
+    title: 'Ethereal Light I - Original',
+    image: 'https://images.unsplash.com/photo-1541961017774-22349e4a1262?w=800&q=80',
+    price: 3200,
+    slug: 'ethereal-light-i-original',
+    category: 'Original',
+    available: true
+  },
+  {
+    id: 'ethereal-light-i-print',
+    title: 'Ethereal Light I - Limited Print',
+    image: 'https://images.unsplash.com/photo-1541961017774-22349e4a1262?w=800&q=80',
+    price: 150,
+    slug: 'ethereal-light-i-print',
+    category: 'Print',
+    available: true
+  },
+  {
+    id: 'silent-reflections-original',
+    title: 'Silent Reflections - Original',
+    image: 'https://images.unsplash.com/photo-1578926288207-a90a5366759d?w=800&q=80',
+    price: 2400,
+    slug: 'silent-reflections-original',
+    category: 'Original',
+    available: false
+  },
+  {
+    id: 'silent-reflections-print',
+    title: 'Silent Reflections - Limited Print',
+    image: 'https://images.unsplash.com/photo-1578926288207-a90a5366759d?w=800&q=80',
+    price: 120,
+    slug: 'silent-reflections-print',
+    category: 'Print',
+    available: true
+  },
+  {
+    id: 'whispers-of-dawn-original',
+    title: 'Whispers of Dawn - Original',
+    image: 'https://images.unsplash.com/photo-1579783902614-a3fb3927b6a5?w=800&q=80',
+    price: 1800,
+    slug: 'whispers-of-dawn-original',
+    category: 'Original',
+    available: true
+  },
+  {
+    id: 'whispers-of-dawn-print',
+    title: 'Whispers of Dawn - Limited Print',
+    image: 'https://images.unsplash.com/photo-1579783902614-a3fb3927b6a5?w=800&q=80',
+    price: 95,
+    slug: 'whispers-of-dawn-print',
+    category: 'Print',
+    available: true
+  },
+  {
+    id: 'fragments-of-memory-original',
+    title: 'Fragments of Memory - Original',
+    image: 'https://images.unsplash.com/photo-1547826039-bfc35e0f1ea8?w=800&q=80',
+    price: 2800,
+    slug: 'fragments-of-memory-original',
+    category: 'Original',
+    available: true
+  },
+  {
+    id: 'urban-solitude-print',
+    title: 'Urban Solitude - Limited Print',
+    image: 'https://images.unsplash.com/photo-1513364776144-60967b0f800f?w=800&q=80',
+    price: 180,
+    slug: 'urban-solitude-print',
+    category: 'Print',
+    available: true
+  },
+  {
+    id: 'morning-ritual-original',
+    title: 'Morning Ritual - Original',
+    image: 'https://images.unsplash.com/photo-1482160549825-59d1b23cb208?w=800&q=80',
+    price: 950,
+    slug: 'morning-ritual-original',
+    category: 'Original',
+    available: true
+  }
+];
+
+// Get unique categories
+const categories = ['All', ...new Set(products.map(p => p.category))];
+---
+
+<Layout
+  title="Shop | Artist Name"
+  description="Purchase original artworks and limited edition prints"
+>
+  <!-- Hero Section -->
+  <section class="pt-12 pb-16 lg:pt-20 lg:pb-24">
+    <div class="max-w-7xl mx-auto px-6 lg:px-8">
+      <div class="text-center max-w-3xl mx-auto">
+        <TextReveal as="h1" class="font-serif text-5xl md:text-6xl lg:text-7xl text-near-black mb-6">
+          Shop
+        </TextReveal>
+        <div class="reveal-fade-up">
+          <p class="text-dark-gray text-lg">
+            Original paintings and limited edition archival prints.
+            Each piece is signed and includes a certificate of authenticity.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Info Banner -->
+  <section class="pb-12">
+    <div class="max-w-7xl mx-auto px-6 lg:px-8">
+      <div class="reveal-fade-up bg-off-white p-6 grid grid-cols-1 md:grid-cols-3 gap-6 text-center">
+        <div>
+          <h3 class="font-medium text-near-black mb-1">Free Shipping</h3>
+          <p class="text-dark-gray text-sm">On orders over $500</p>
+        </div>
+        <div>
+          <h3 class="font-medium text-near-black mb-1">Secure Packaging</h3>
+          <p class="text-dark-gray text-sm">Museum-quality protection</p>
+        </div>
+        <div>
+          <h3 class="font-medium text-near-black mb-1">Certificate Included</h3>
+          <p class="text-dark-gray text-sm">Signed authenticity certificate</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Filter Section -->
+  <section class="pb-8 lg:pb-12">
+    <div class="max-w-7xl mx-auto px-6 lg:px-8">
+      <div class="flex flex-wrap justify-center gap-3">
+        {categories.map((category, index) => (
+          <button
+            class:list={[
+              "filter-btn px-5 py-2 text-sm tracking-wider uppercase transition-all duration-300 border",
+              index === 0
+                ? "bg-near-black text-white border-near-black"
+                : "bg-transparent text-dark-gray border-medium-gray hover:border-near-black hover:text-near-black"
+            ]}
+            data-filter={category === 'All' ? 'all' : category}
+          >
+            {category}
+          </button>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- Products Grid -->
+  <section class="pb-24 lg:pb-32">
+    <div class="max-w-7xl mx-auto px-6 lg:px-8">
+      <div id="products-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 lg:gap-12">
+        {products.map((product, index) => (
+          <div
+            class="product-item"
+            data-category={product.category}
+            style={`--reveal-delay: ${(index % 6) * 100}ms`}
+          >
+            <ProductCard
+              title={product.title}
+              image={product.image}
+              price={product.price}
+              slug={product.slug}
+              available={product.available}
+            />
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- Commission CTA -->
+  <section class="py-24 lg:py-32 bg-off-white">
+    <div class="max-w-4xl mx-auto px-6 lg:px-8 text-center">
+      <div class="reveal-fade-up space-y-6">
+        <h2 class="font-serif text-3xl md:text-4xl text-near-black">
+          Looking for Something Unique?
+        </h2>
+        <p class="text-dark-gray max-w-2xl mx-auto">
+          I accept a limited number of commissions each year. If you have a
+          specific vision in mind, I'd love to discuss creating a custom piece for you.
+        </p>
+        <a href="/contact" class="inline-block btn btn-primary">
+          Inquire About Commissions
+        </a>
+      </div>
+    </div>
+  </section>
+</Layout>
+
+<style>
+  /* Filter transition */
+  .product-item {
+    transition: opacity 0.5s ease, transform 0.5s ease;
+  }
+
+  .product-item.hidden {
+    opacity: 0;
+    transform: scale(0.95);
+    pointer-events: none;
+    position: absolute;
+    visibility: hidden;
+  }
+</style>
+
+<script>
+  function initShopFilters() {
+    const filterBtns = document.querySelectorAll('.filter-btn');
+    const productItems = document.querySelectorAll('.product-item');
+
+    filterBtns.forEach(btn => {
+      btn.addEventListener('click', () => {
+        const filter = (btn as HTMLElement).dataset.filter;
+
+        // Update active button
+        filterBtns.forEach(b => {
+          b.classList.remove('bg-near-black', 'text-white', 'border-near-black');
+          b.classList.add('bg-transparent', 'text-dark-gray', 'border-medium-gray');
+        });
+        btn.classList.remove('bg-transparent', 'text-dark-gray', 'border-medium-gray');
+        btn.classList.add('bg-near-black', 'text-white', 'border-near-black');
+
+        // Filter items
+        productItems.forEach(item => {
+          const category = (item as HTMLElement).dataset.category;
+
+          if (filter === 'all' || category === filter) {
+            item.classList.remove('hidden');
+          } else {
+            item.classList.add('hidden');
+          }
+        });
+      });
+    });
+  }
+
+  document.addEventListener('DOMContentLoaded', initShopFilters);
+  document.addEventListener('astro:page-load', initShopFilters);
+</script>

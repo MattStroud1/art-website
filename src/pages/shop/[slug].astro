@@ -1,0 +1,443 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import TextReveal from '../../components/animations/TextReveal.astro';
+import CurtainReveal from '../../components/animations/CurtainReveal.astro';
+import ProductCard from '../../components/ProductCard.astro';
+
+// In production, this would come from content collections
+const products: Record<string, any> = {
+  'ethereal-light-i-original': {
+    id: 'ethereal-light-i-original',
+    title: 'Ethereal Light I',
+    subtitle: 'Original Painting',
+    image: 'https://images.unsplash.com/photo-1541961017774-22349e4a1262?w=1200&q=80',
+    images: [
+      'https://images.unsplash.com/photo-1541961017774-22349e4a1262?w=1200&q=80',
+      'https://images.unsplash.com/photo-1541961017774-22349e4a1262?w=1200&q=80',
+    ],
+    price: 3200,
+    description: 'An exploration of light as it filters through morning mist, capturing the ephemeral quality of dawn. This original oil painting features rich, layered textures and a subtle interplay of warm and cool tones.',
+    details: {
+      medium: 'Oil on Canvas',
+      dimensions: '36 × 48 inches (91 × 122 cm)',
+      year: '2024',
+      framing: 'Unframed, gallery-wrapped edges'
+    },
+    available: true,
+    category: 'Original'
+  },
+  'ethereal-light-i-print': {
+    id: 'ethereal-light-i-print',
+    title: 'Ethereal Light I',
+    subtitle: 'Limited Edition Print',
+    image: 'https://images.unsplash.com/photo-1541961017774-22349e4a1262?w=1200&q=80',
+    images: [
+      'https://images.unsplash.com/photo-1541961017774-22349e4a1262?w=1200&q=80',
+    ],
+    price: 150,
+    description: 'A museum-quality giclée print of "Ethereal Light I" on archival cotton rag paper. Limited edition of 50, each hand-signed and numbered.',
+    details: {
+      medium: 'Giclée Print on Hahnemühle Paper',
+      dimensions: '18 × 24 inches (46 × 61 cm)',
+      edition: 'Limited Edition of 50',
+      includes: 'Certificate of Authenticity'
+    },
+    available: true,
+    category: 'Print'
+  },
+  'silent-reflections-original': {
+    id: 'silent-reflections-original',
+    title: 'Silent Reflections',
+    subtitle: 'Original Painting',
+    image: 'https://images.unsplash.com/photo-1578926288207-a90a5366759d?w=1200&q=80',
+    images: [
+      'https://images.unsplash.com/photo-1578926288207-a90a5366759d?w=1200&q=80',
+    ],
+    price: 2400,
+    description: 'A meditative piece exploring stillness and introspection. Mixed media on canvas with subtle collage elements.',
+    details: {
+      medium: 'Mixed Media on Canvas',
+      dimensions: '24 × 36 inches (61 × 91 cm)',
+      year: '2024',
+      framing: 'Unframed'
+    },
+    available: false,
+    category: 'Original'
+  },
+  'silent-reflections-print': {
+    id: 'silent-reflections-print',
+    title: 'Silent Reflections',
+    subtitle: 'Limited Edition Print',
+    image: 'https://images.unsplash.com/photo-1578926288207-a90a5366759d?w=1200&q=80',
+    images: [
+      'https://images.unsplash.com/photo-1578926288207-a90a5366759d?w=1200&q=80',
+    ],
+    price: 120,
+    description: 'A museum-quality giclée print of "Silent Reflections" on archival cotton rag paper. Limited edition of 50.',
+    details: {
+      medium: 'Giclée Print on Hahnemühle Paper',
+      dimensions: '16 × 24 inches (41 × 61 cm)',
+      edition: 'Limited Edition of 50',
+      includes: 'Certificate of Authenticity'
+    },
+    available: true,
+    category: 'Print'
+  },
+  'whispers-of-dawn-original': {
+    id: 'whispers-of-dawn-original',
+    title: 'Whispers of Dawn',
+    subtitle: 'Original Painting',
+    image: 'https://images.unsplash.com/photo-1579783902614-a3fb3927b6a5?w=1200&q=80',
+    images: [
+      'https://images.unsplash.com/photo-1579783902614-a3fb3927b6a5?w=1200&q=80',
+    ],
+    price: 1800,
+    description: 'Delicate watercolor capturing the first light of day. Soft washes and fine details create an atmosphere of quiet anticipation.',
+    details: {
+      medium: 'Watercolor on Paper',
+      dimensions: '18 × 24 inches (46 × 61 cm)',
+      year: '2023',
+      framing: 'Unframed, ships flat'
+    },
+    available: true,
+    category: 'Original'
+  },
+  'whispers-of-dawn-print': {
+    id: 'whispers-of-dawn-print',
+    title: 'Whispers of Dawn',
+    subtitle: 'Limited Edition Print',
+    image: 'https://images.unsplash.com/photo-1579783902614-a3fb3927b6a5?w=1200&q=80',
+    images: [
+      'https://images.unsplash.com/photo-1579783902614-a3fb3927b6a5?w=1200&q=80',
+    ],
+    price: 95,
+    description: 'A museum-quality giclée print of "Whispers of Dawn" on archival cotton rag paper. Limited edition of 75.',
+    details: {
+      medium: 'Giclée Print on Hahnemühle Paper',
+      dimensions: '12 × 16 inches (30 × 41 cm)',
+      edition: 'Limited Edition of 75',
+      includes: 'Certificate of Authenticity'
+    },
+    available: true,
+    category: 'Print'
+  },
+  'fragments-of-memory-original': {
+    id: 'fragments-of-memory-original',
+    title: 'Fragments of Memory',
+    subtitle: 'Original Painting',
+    image: 'https://images.unsplash.com/photo-1547826039-bfc35e0f1ea8?w=1200&q=80',
+    images: [
+      'https://images.unsplash.com/photo-1547826039-bfc35e0f1ea8?w=1200&q=80',
+    ],
+    price: 2800,
+    description: 'An abstract exploration of memory and time. Bold brushstrokes contrast with delicate passages.',
+    details: {
+      medium: 'Oil on Canvas',
+      dimensions: '30 × 40 inches (76 × 102 cm)',
+      year: '2023',
+      framing: 'Unframed, gallery-wrapped'
+    },
+    available: true,
+    category: 'Original'
+  },
+  'urban-solitude-print': {
+    id: 'urban-solitude-print',
+    title: 'Urban Solitude',
+    subtitle: 'Limited Edition Print',
+    image: 'https://images.unsplash.com/photo-1513364776144-60967b0f800f?w=1200&q=80',
+    images: [
+      'https://images.unsplash.com/photo-1513364776144-60967b0f800f?w=1200&q=80',
+    ],
+    price: 180,
+    description: 'A larger format print of "Urban Solitude" on museum-quality archival paper.',
+    details: {
+      medium: 'Giclée Print on Hahnemühle Paper',
+      dimensions: '24 × 30 inches (61 × 76 cm)',
+      edition: 'Limited Edition of 30',
+      includes: 'Certificate of Authenticity'
+    },
+    available: true,
+    category: 'Print'
+  },
+  'morning-ritual-original': {
+    id: 'morning-ritual-original',
+    title: 'Morning Ritual',
+    subtitle: 'Original Painting',
+    image: 'https://images.unsplash.com/photo-1482160549825-59d1b23cb208?w=1200&q=80',
+    images: [
+      'https://images.unsplash.com/photo-1482160549825-59d1b23cb208?w=1200&q=80',
+    ],
+    price: 950,
+    description: 'An intimate watercolor depicting quiet morning moments. Soft, atmospheric quality.',
+    details: {
+      medium: 'Watercolor on Paper',
+      dimensions: '12 × 16 inches (30 × 41 cm)',
+      year: '2024',
+      framing: 'Unframed'
+    },
+    available: true,
+    category: 'Original'
+  }
+};
+
+// Get related products (same category, different product)
+function getRelatedProducts(currentProduct: any, allProducts: Record<string, any>, limit: number = 3) {
+  return Object.values(allProducts)
+    .filter(p => p.category === currentProduct.category && p.id !== currentProduct.id)
+    .slice(0, limit);
+}
+
+export function getStaticPaths() {
+  const productSlugs = [
+    'ethereal-light-i-original',
+    'ethereal-light-i-print',
+    'silent-reflections-original',
+    'silent-reflections-print',
+    'whispers-of-dawn-original',
+    'whispers-of-dawn-print',
+    'fragments-of-memory-original',
+    'urban-solitude-print',
+    'morning-ritual-original'
+  ];
+  return productSlugs.map(slug => ({
+    params: { slug }
+  }));
+}
+
+const { slug } = Astro.params;
+const product = products[slug];
+
+if (!product) {
+  return Astro.redirect('/shop');
+}
+
+const relatedProducts = getRelatedProducts(product, products);
+
+const formattedPrice = new Intl.NumberFormat('en-US', {
+  style: 'currency',
+  currency: 'USD'
+}).format(product.price);
+---
+
+<Layout
+  title={`${product.title} | Shop | Artist Name`}
+  description={product.description}
+  image={product.image}
+>
+  <!-- Product Section -->
+  <section class="py-12 lg:py-20">
+    <div class="max-w-7xl mx-auto px-6 lg:px-8">
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-20">
+        <!-- Image Column -->
+        <div class="space-y-4">
+          <CurtainReveal direction="left" duration={1000}>
+            <div class="aspect-square bg-light-gray overflow-hidden">
+              <img
+                id="main-image"
+                src={product.image}
+                alt={product.title}
+                class="w-full h-full object-cover"
+              />
+            </div>
+          </CurtainReveal>
+
+          <!-- Thumbnail Gallery -->
+          {product.images && product.images.length > 1 && (
+            <div class="flex gap-4">
+              {product.images.map((img: string, index: number) => (
+                <button
+                  class="thumbnail w-20 h-20 bg-light-gray overflow-hidden border-2 border-transparent hover:border-near-black transition-colors duration-300"
+                  data-image={img}
+                >
+                  <img src={img} alt={`${product.title} view ${index + 1}`} class="w-full h-full object-cover" />
+                </button>
+              ))}
+            </div>
+          )}
+        </div>
+
+        <!-- Details Column -->
+        <div class="lg:sticky lg:top-28 lg:self-start space-y-8">
+          <!-- Breadcrumb -->
+          <nav class="text-sm text-dark-gray">
+            <a href="/shop" class="hover:text-near-black transition-colors duration-300">Shop</a>
+            <span class="mx-2">/</span>
+            <span>{product.category}</span>
+          </nav>
+
+          <!-- Title & Price -->
+          <div>
+            <TextReveal as="h1" class="font-serif text-4xl md:text-5xl text-near-black mb-2">
+              {product.title}
+            </TextReveal>
+            <p class="text-dark-gray text-lg">{product.subtitle}</p>
+          </div>
+
+          <div class="reveal-fade-up">
+            <p class="font-serif text-3xl text-near-black">{formattedPrice}</p>
+            {!product.available && (
+              <p class="text-dark-gray mt-2">This piece has been sold</p>
+            )}
+          </div>
+
+          <!-- Description -->
+          <div class="reveal-fade-up">
+            <p class="text-dark-gray leading-relaxed">
+              {product.description}
+            </p>
+          </div>
+
+          <!-- Details -->
+          <div class="reveal-fade-up border-t border-b border-light-gray py-6">
+            <h2 class="text-sm font-medium tracking-wider uppercase text-near-black mb-4">
+              Details
+            </h2>
+            <dl class="space-y-3 text-sm">
+              {Object.entries(product.details).map(([key, value]) => (
+                <div class="flex">
+                  <dt class="w-32 text-dark-gray capitalize">{key.replace(/([A-Z])/g, ' $1').trim()}</dt>
+                  <dd class="flex-1 text-near-black">{value}</dd>
+                </div>
+              ))}
+            </dl>
+          </div>
+
+          <!-- Add to Cart -->
+          {product.available ? (
+            <div class="reveal-fade-up space-y-4">
+              <button
+                id="add-to-cart-btn"
+                class="w-full btn btn-primary"
+                data-product-id={product.id}
+                data-product-title={product.title}
+                data-product-price={product.price}
+                data-product-image={product.image}
+                data-product-slug={slug}
+              >
+                Add to Cart
+              </button>
+              <p class="text-xs text-dark-gray text-center">
+                Free shipping on orders over $500
+              </p>
+            </div>
+          ) : (
+            <div class="reveal-fade-up space-y-4">
+              <button disabled class="w-full btn bg-medium-gray text-dark-gray cursor-not-allowed">
+                Sold
+              </button>
+              <p class="text-sm text-dark-gray text-center">
+                Interested in a similar piece?
+                <a href="/contact" class="underline hover:text-near-black">Contact me</a>
+                about commissions.
+              </p>
+            </div>
+          )}
+
+          <!-- Shipping Info -->
+          <div class="reveal-fade-up space-y-3 text-sm text-dark-gray">
+            <div class="flex items-start gap-3">
+              <svg class="w-5 h-5 flex-shrink-0 mt-0.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4" />
+              </svg>
+              <div>
+                <p class="text-near-black font-medium">Secure Packaging</p>
+                <p>Museum-quality packaging ensures safe delivery</p>
+              </div>
+            </div>
+            <div class="flex items-start gap-3">
+              <svg class="w-5 h-5 flex-shrink-0 mt-0.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" />
+              </svg>
+              <div>
+                <p class="text-near-black font-medium">Certificate of Authenticity</p>
+                <p>Signed certificate included with every purchase</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Related Products -->
+  {relatedProducts.length > 0 && (
+    <section class="py-24 lg:py-32 bg-off-white">
+      <div class="max-w-7xl mx-auto px-6 lg:px-8">
+        <TextReveal as="h2" class="font-serif text-3xl md:text-4xl text-near-black mb-12 text-center">
+          You May Also Like
+        </TextReveal>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-8 lg:gap-12">
+          {relatedProducts.map((related: any, index: number) => (
+            <div style={`--reveal-delay: ${index * 150}ms`}>
+              <ProductCard
+                title={related.title}
+                image={related.image}
+                price={related.price}
+                slug={related.id}
+                available={related.available}
+              />
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+  )}
+</Layout>
+
+<script>
+  import { addToCart } from '../../scripts/cart';
+
+  function initProductPage() {
+    // Thumbnail gallery
+    const mainImage = document.getElementById('main-image') as HTMLImageElement;
+    const thumbnails = document.querySelectorAll('.thumbnail');
+
+    thumbnails.forEach(thumb => {
+      thumb.addEventListener('click', () => {
+        const newSrc = (thumb as HTMLElement).dataset.image;
+        if (newSrc && mainImage) {
+          mainImage.src = newSrc;
+
+          // Update active state
+          thumbnails.forEach(t => t.classList.remove('border-near-black'));
+          thumb.classList.add('border-near-black');
+        }
+      });
+    });
+
+    // Add to cart
+    const addToCartBtn = document.getElementById('add-to-cart-btn');
+
+    if (addToCartBtn) {
+      addToCartBtn.addEventListener('click', () => {
+        const dataset = (addToCartBtn as HTMLElement).dataset;
+
+        addToCart({
+          id: dataset.productId || '',
+          title: dataset.productTitle || '',
+          price: parseFloat(dataset.productPrice || '0'),
+          image: dataset.productImage || '',
+          slug: dataset.productSlug || ''
+        });
+
+        // Visual feedback
+        const originalText = addToCartBtn.textContent;
+        addToCartBtn.textContent = 'Added!';
+        addToCartBtn.classList.add('bg-green-600', 'border-green-600');
+
+        setTimeout(() => {
+          addToCartBtn.textContent = originalText;
+          addToCartBtn.classList.remove('bg-green-600', 'border-green-600');
+        }, 2000);
+
+        // Open cart drawer
+        const cartToggle = document.getElementById('cart-toggle');
+        cartToggle?.click();
+      });
+    }
+  }
+
+  document.addEventListener('DOMContentLoaded', initProductPage);
+  document.addEventListener('astro:page-load', initProductPage);
+</script>

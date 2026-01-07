@@ -1,0 +1,170 @@
+---
+import '../styles/global.css';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import CartDrawer from '../components/CartDrawer.astro';
+
+interface Props {
+  title: string;
+  description?: string;
+  image?: string;
+}
+
+const {
+  title,
+  description = "Contemporary art portfolio and shop",
+  image = "/images/og-image.jpg"
+} = Astro.props;
+
+const canonicalURL = Astro.site ? new URL(Astro.url.pathname, Astro.site) : Astro.url;
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content={description} />
+
+    <!-- Open Graph / Social -->
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content={canonicalURL} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:image" content={image} />
+
+    <meta property="twitter:card" content="summary_large_image" />
+    <meta property="twitter:url" content={canonicalURL} />
+    <meta property="twitter:title" content={title} />
+    <meta property="twitter:description" content={description} />
+    <meta property="twitter:image" content={image} />
+
+    <link rel="canonical" href={canonicalURL} />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+
+    <title>{title}</title>
+
+    <!-- Preconnect to Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  </head>
+  <body class="min-h-screen flex flex-col bg-white">
+    <Header />
+
+    <main class="flex-1">
+      <slot />
+    </main>
+
+    <Footer />
+
+    <CartDrawer />
+
+    <!-- GSAP ScrollTrigger for scroll-based animations -->
+    <script>
+      import { gsap } from 'gsap';
+      import { ScrollTrigger } from 'gsap/ScrollTrigger';
+
+      gsap.registerPlugin(ScrollTrigger);
+
+      // Initialize scroll-triggered reveal animations
+      function initRevealAnimations() {
+        // Fade up reveals
+        gsap.utils.toArray('.reveal-fade-up').forEach((el: any) => {
+          gsap.fromTo(el,
+            { opacity: 0, y: 50 },
+            {
+              opacity: 1,
+              y: 0,
+              duration: 1,
+              ease: 'power3.out',
+              scrollTrigger: {
+                trigger: el,
+                start: 'top 85%',
+                toggleActions: 'play none none none'
+              }
+            }
+          );
+        });
+
+        // Clip reveal from bottom
+        gsap.utils.toArray('.reveal-clip-up').forEach((el: any) => {
+          gsap.fromTo(el,
+            { clipPath: 'inset(100% 0 0 0)' },
+            {
+              clipPath: 'inset(0% 0 0 0)',
+              duration: 1.2,
+              ease: 'power4.inOut',
+              scrollTrigger: {
+                trigger: el,
+                start: 'top 80%',
+                toggleActions: 'play none none none'
+              }
+            }
+          );
+        });
+
+        // Clip reveal from left
+        gsap.utils.toArray('.reveal-clip-left').forEach((el: any) => {
+          gsap.fromTo(el,
+            { clipPath: 'inset(0 100% 0 0)' },
+            {
+              clipPath: 'inset(0 0% 0 0)',
+              duration: 1,
+              ease: 'power4.inOut',
+              scrollTrigger: {
+                trigger: el,
+                start: 'top 80%',
+                toggleActions: 'play none none none'
+              }
+            }
+          );
+        });
+
+        // Staggered children reveal
+        gsap.utils.toArray('.reveal-stagger').forEach((container: any) => {
+          const children = container.children;
+          gsap.fromTo(children,
+            { opacity: 0, y: 30 },
+            {
+              opacity: 1,
+              y: 0,
+              duration: 0.8,
+              stagger: 0.15,
+              ease: 'power3.out',
+              scrollTrigger: {
+                trigger: container,
+                start: 'top 80%',
+                toggleActions: 'play none none none'
+              }
+            }
+          );
+        });
+
+        // Text split reveal (for headlines)
+        gsap.utils.toArray('.reveal-text').forEach((el: any) => {
+          gsap.fromTo(el,
+            { opacity: 0, y: 100, rotateX: -90 },
+            {
+              opacity: 1,
+              y: 0,
+              rotateX: 0,
+              duration: 1,
+              ease: 'power4.out',
+              scrollTrigger: {
+                trigger: el,
+                start: 'top 85%',
+                toggleActions: 'play none none none'
+              }
+            }
+          );
+        });
+      }
+
+      // Run on initial load
+      document.addEventListener('DOMContentLoaded', initRevealAnimations);
+
+      // Re-run after View Transitions
+      document.addEventListener('astro:page-load', initRevealAnimations);
+    </script>
+  </body>
+</html>

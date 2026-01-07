@@ -1,0 +1,84 @@
+---
+interface Props {
+  title: string;
+  image: string;
+  price: number;
+  currency?: string;
+  slug: string;
+  available?: boolean;
+  class?: string;
+}
+
+const {
+  title,
+  image,
+  price,
+  currency = 'USD',
+  slug,
+  available = true,
+  class: className = ''
+} = Astro.props;
+
+const formattedPrice = new Intl.NumberFormat('en-US', {
+  style: 'currency',
+  currency: currency
+}).format(price);
+---
+
+<article class:list={["product-card group relative", className]}>
+  <a href={`/shop/${slug}`} class="block">
+    <!-- Image Container -->
+    <div class="product-image-container relative aspect-square overflow-hidden bg-light-gray">
+      <img
+        src={image}
+        alt={title}
+        class="w-full h-full object-cover transition-transform duration-700 ease-smooth group-hover:scale-105"
+        loading="lazy"
+      />
+
+      <!-- Quick View Overlay -->
+      <div class="absolute inset-0 flex items-center justify-center bg-white/90 opacity-0 group-hover:opacity-100 transition-opacity duration-500">
+        <span class="text-sm tracking-wider uppercase text-near-black">
+          View Details
+        </span>
+      </div>
+
+      <!-- Availability Badge -->
+      {!available && (
+        <div class="absolute top-4 left-4 px-3 py-1 bg-dark-gray text-white text-xs tracking-wider uppercase">
+          Sold
+        </div>
+      )}
+    </div>
+
+    <!-- Card Info -->
+    <div class="mt-4 flex justify-between items-start">
+      <div>
+        <h3 class="font-serif text-lg text-near-black group-hover:text-charcoal transition-colors duration-300">
+          {title}
+        </h3>
+      </div>
+      <span class="text-near-black font-medium">
+        {formattedPrice}
+      </span>
+    </div>
+  </a>
+</article>
+
+<style>
+  .product-card {
+    --reveal-delay: 0ms;
+  }
+
+  .product-image-container {
+    clip-path: inset(100% 0 0 0);
+    animation: product-reveal 1s cubic-bezier(0.65, 0, 0.35, 1) forwards;
+    animation-delay: var(--reveal-delay);
+  }
+
+  @keyframes product-reveal {
+    to {
+      clip-path: inset(0 0 0 0);
+    }
+  }
+</style>

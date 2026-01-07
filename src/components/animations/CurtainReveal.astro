@@ -1,0 +1,116 @@
+---
+interface Props {
+  direction?: 'up' | 'down' | 'left' | 'right' | 'center';
+  duration?: number;
+  delay?: number;
+  class?: string;
+}
+
+const {
+  direction = 'up',
+  duration = 1000,
+  delay = 0,
+  class: className = ''
+} = Astro.props;
+
+const directionClass = {
+  up: 'curtain-up',
+  down: 'curtain-down',
+  left: 'curtain-left',
+  right: 'curtain-right',
+  center: 'curtain-center'
+}[direction];
+---
+
+<div
+  class:list={["curtain-reveal", directionClass, className]}
+  style={`--curtain-duration: ${duration}ms; --curtain-delay: ${delay}ms;`}
+  data-curtain={direction}
+>
+  <div class="curtain-content">
+    <slot />
+  </div>
+  <div class="curtain-overlay"></div>
+</div>
+
+<style>
+  .curtain-reveal {
+    position: relative;
+    overflow: hidden;
+  }
+
+  .curtain-content {
+    opacity: 0;
+  }
+
+  .curtain-overlay {
+    position: absolute;
+    inset: 0;
+    background: white;
+    z-index: 10;
+    transition: transform var(--curtain-duration) cubic-bezier(0.65, 0, 0.35, 1);
+    transition-delay: var(--curtain-delay);
+  }
+
+  /* Direction-specific transforms */
+  .curtain-up .curtain-overlay {
+    transform: translateY(0);
+  }
+  .curtain-up.revealed .curtain-overlay {
+    transform: translateY(-100%);
+  }
+
+  .curtain-down .curtain-overlay {
+    transform: translateY(0);
+  }
+  .curtain-down.revealed .curtain-overlay {
+    transform: translateY(100%);
+  }
+
+  .curtain-left .curtain-overlay {
+    transform: translateX(0);
+  }
+  .curtain-left.revealed .curtain-overlay {
+    transform: translateX(-100%);
+  }
+
+  .curtain-right .curtain-overlay {
+    transform: translateX(0);
+  }
+  .curtain-right.revealed .curtain-overlay {
+    transform: translateX(100%);
+  }
+
+  .curtain-center .curtain-overlay {
+    clip-path: inset(0 0 0 0);
+  }
+  .curtain-center.revealed .curtain-overlay {
+    clip-path: inset(50% 50% 50% 50%);
+  }
+
+  .curtain-reveal.revealed .curtain-content {
+    opacity: 1;
+    transition: opacity 0.3s ease;
+    transition-delay: calc(var(--curtain-delay) + var(--curtain-duration) * 0.5);
+  }
+</style>
+
+<script>
+  function initCurtainReveals() {
+    const curtains = document.querySelectorAll('.curtain-reveal:not(.revealed)');
+
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('revealed');
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.3 });
+
+    curtains.forEach(curtain => observer.observe(curtain));
+  }
+
+  document.addEventListener('DOMContentLoaded', initCurtainReveals);
+  document.addEventListener('astro:page-load', initCurtainReveals);
+</script>

@@ -1,0 +1,65 @@
+---
+interface Props {
+  title: string;
+  image: string;
+  category?: string;
+  year?: string;
+  href?: string;
+  class?: string;
+}
+
+const {
+  title,
+  image,
+  category,
+  year,
+  href = '#',
+  class: className = ''
+} = Astro.props;
+---
+
+<article class:list={["artwork-card group relative", className]}>
+  <a href={href} class="block overflow-hidden">
+    <!-- Image Container with Reveal Effect -->
+    <div class="artwork-image-container relative aspect-[4/5] overflow-hidden bg-light-gray">
+      <img
+        src={image}
+        alt={title}
+        class="w-full h-full object-cover transition-transform duration-700 ease-smooth group-hover:scale-105"
+        loading="lazy"
+      />
+      <!-- Hover Overlay -->
+      <div class="absolute inset-0 bg-white/0 group-hover:bg-white/10 transition-colors duration-500"></div>
+    </div>
+
+    <!-- Card Info -->
+    <div class="mt-4 space-y-1">
+      <h3 class="font-serif text-lg text-near-black group-hover:text-charcoal transition-colors duration-300">
+        {title}
+      </h3>
+      {(category || year) && (
+        <p class="text-sm text-dark-gray">
+          {category}{category && year && ' · '}{year}
+        </p>
+      )}
+    </div>
+  </a>
+</article>
+
+<style>
+  .artwork-card {
+    --reveal-delay: 0ms;
+  }
+
+  .artwork-image-container {
+    clip-path: inset(100% 0 0 0);
+    animation: artwork-reveal 1s cubic-bezier(0.65, 0, 0.35, 1) forwards;
+    animation-delay: var(--reveal-delay);
+  }
+
+  @keyframes artwork-reveal {
+    to {
+      clip-path: inset(0 0 0 0);
+    }
+  }
+</style>

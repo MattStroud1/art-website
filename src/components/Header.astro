@@ -1,0 +1,196 @@
+---
+const currentPath = Astro.url.pathname;
+
+const navLinks = [
+  { href: '/', label: 'Home' },
+  { href: '/gallery', label: 'Gallery' },
+  { href: '/shop', label: 'Shop' },
+  { href: '/about', label: 'About' },
+  { href: '/contact', label: 'Contact' },
+];
+
+function isActive(href: string): boolean {
+  if (href === '/') return currentPath === '/';
+  return currentPath.startsWith(href);
+}
+---
+
+<header class="fixed top-0 left-0 right-0 z-50 bg-white/90 backdrop-blur-sm border-b border-light-gray/50">
+  <nav class="max-w-7xl mx-auto px-6 lg:px-8">
+    <div class="flex items-center justify-between h-20">
+      <!-- Logo -->
+      <a href="/" class="group relative">
+        <span class="font-serif text-2xl tracking-wide text-near-black">
+          Artist Name
+        </span>
+        <span class="absolute -bottom-1 left-0 w-0 h-px bg-near-black transition-all duration-300 ease-smooth group-hover:w-full"></span>
+      </a>
+
+      <!-- Desktop Navigation -->
+      <ul class="hidden md:flex items-center space-x-8">
+        {navLinks.map((link) => (
+          <li>
+            <a
+              href={link.href}
+              class:list={[
+                "relative py-2 text-sm tracking-wider uppercase transition-colors duration-300",
+                isActive(link.href)
+                  ? "text-near-black"
+                  : "text-dark-gray hover:text-near-black"
+              ]}
+            >
+              {link.label}
+              <span
+                class:list={[
+                  "absolute -bottom-0.5 left-0 h-px bg-near-black transition-all duration-300 ease-smooth",
+                  isActive(link.href) ? "w-full" : "w-0 group-hover:w-full"
+                ]}
+              />
+            </a>
+          </li>
+        ))}
+      </ul>
+
+      <!-- Cart Icon -->
+      <div class="flex items-center space-x-4">
+        <button
+          id="cart-toggle"
+          class="relative p-2 text-near-black hover:text-charcoal transition-colors duration-300"
+          aria-label="Open cart"
+        >
+          <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z" />
+          </svg>
+          <span
+            id="cart-count"
+            class="absolute -top-1 -right-1 w-5 h-5 bg-near-black text-white text-xs rounded-full flex items-center justify-center opacity-0 scale-0 transition-all duration-300"
+          >
+            0
+          </span>
+        </button>
+
+        <!-- Mobile Menu Toggle -->
+        <button
+          id="menu-toggle"
+          class="md:hidden p-2 text-near-black"
+          aria-label="Toggle menu"
+        >
+          <div class="w-6 h-5 flex flex-col justify-between">
+            <span class="menu-line w-full h-px bg-near-black transition-all duration-300 origin-left"></span>
+            <span class="menu-line w-full h-px bg-near-black transition-all duration-300"></span>
+            <span class="menu-line w-full h-px bg-near-black transition-all duration-300 origin-left"></span>
+          </div>
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Mobile Menu -->
+  <div
+    id="mobile-menu"
+    class="md:hidden fixed inset-0 top-20 bg-white z-40 transform translate-x-full transition-transform duration-500 ease-theatrical"
+  >
+    <nav class="flex flex-col items-center justify-center h-full">
+      <ul class="space-y-8 text-center">
+        {navLinks.map((link, index) => (
+          <li
+            class="mobile-nav-item opacity-0 transform translate-y-4"
+            style={`transition-delay: ${index * 100}ms`}
+          >
+            <a
+              href={link.href}
+              class:list={[
+                "font-serif text-4xl tracking-wide transition-colors duration-300",
+                isActive(link.href)
+                  ? "text-near-black"
+                  : "text-dark-gray hover:text-near-black"
+              ]}
+            >
+              {link.label}
+            </a>
+          </li>
+        ))}
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<!-- Spacer to prevent content from going under fixed header -->
+<div class="h-20"></div>
+
+<style>
+  /* Mobile menu open state */
+  #mobile-menu.open {
+    transform: translateX(0);
+  }
+
+  #mobile-menu.open .mobile-nav-item {
+    opacity: 1;
+    transform: translateY(0);
+    transition: opacity 0.5s ease, transform 0.5s ease;
+  }
+
+  /* Hamburger animation */
+  #menu-toggle.open .menu-line:first-child {
+    transform: rotate(45deg) translateY(2px);
+    width: 70%;
+  }
+
+  #menu-toggle.open .menu-line:nth-child(2) {
+    opacity: 0;
+  }
+
+  #menu-toggle.open .menu-line:last-child {
+    transform: rotate(-45deg) translateY(-2px);
+    width: 70%;
+  }
+</style>
+
+<script>
+  function initMobileMenu() {
+    const menuToggle = document.getElementById('menu-toggle');
+    const mobileMenu = document.getElementById('mobile-menu');
+
+    if (menuToggle && mobileMenu) {
+      menuToggle.addEventListener('click', () => {
+        menuToggle.classList.toggle('open');
+        mobileMenu.classList.toggle('open');
+        document.body.classList.toggle('overflow-hidden');
+      });
+
+      // Close menu when clicking a link
+      const mobileLinks = mobileMenu.querySelectorAll('a');
+      mobileLinks.forEach(link => {
+        link.addEventListener('click', () => {
+          menuToggle.classList.remove('open');
+          mobileMenu.classList.remove('open');
+          document.body.classList.remove('overflow-hidden');
+        });
+      });
+    }
+  }
+
+  // Initialize cart count from localStorage
+  function initCartCount() {
+    const cartCount = document.getElementById('cart-count');
+    if (cartCount) {
+      const cart = JSON.parse(localStorage.getItem('cart') || '[]');
+      const count = cart.reduce((sum: number, item: any) => sum + item.quantity, 0);
+      if (count > 0) {
+        cartCount.textContent = count.toString();
+        cartCount.classList.remove('opacity-0', 'scale-0');
+        cartCount.classList.add('opacity-100', 'scale-100');
+      }
+    }
+  }
+
+  document.addEventListener('DOMContentLoaded', () => {
+    initMobileMenu();
+    initCartCount();
+  });
+
+  document.addEventListener('astro:page-load', () => {
+    initMobileMenu();
+    initCartCount();
+  });
+</script>

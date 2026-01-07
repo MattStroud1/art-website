@@ -1,0 +1,30 @@
+---
+interface Props {
+  type?: 'fade-up' | 'clip-up' | 'clip-left' | 'clip-right' | 'stagger' | 'text';
+  delay?: number;
+  class?: string;
+}
+
+const {
+  type = 'fade-up',
+  delay = 0,
+  class: className = ''
+} = Astro.props;
+
+const revealClass = {
+  'fade-up': 'reveal-fade-up',
+  'clip-up': 'reveal-clip-up',
+  'clip-left': 'reveal-clip-left',
+  'clip-right': 'reveal-clip-right',
+  'stagger': 'reveal-stagger',
+  'text': 'reveal-text'
+}[type];
+---
+
+<div
+  class:list={[revealClass, className]}
+  style={delay ? `transition-delay: ${delay}ms` : ''}
+  data-reveal={type}
+>
+  <slot />
+</div>

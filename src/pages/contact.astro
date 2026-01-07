@@ -1,0 +1,278 @@
+---
+import Layout from '../layouts/Layout.astro';
+import TextReveal from '../components/animations/TextReveal.astro';
+---
+
+<Layout
+  title="Contact | Artist Name"
+  description="Get in touch for commissions, collaborations, or inquiries about artwork"
+>
+  <section class="py-16 lg:py-24">
+    <div class="max-w-7xl mx-auto px-6 lg:px-8">
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-16 lg:gap-24">
+        <!-- Left Column - Info -->
+        <div class="space-y-12">
+          <div>
+            <TextReveal as="h1" class="font-serif text-5xl md:text-6xl lg:text-7xl text-near-black mb-6">
+              Let's Talk
+            </TextReveal>
+            <div class="reveal-fade-up">
+              <p class="text-dark-gray text-lg leading-relaxed">
+                Whether you're interested in acquiring a piece, discussing a commission,
+                or simply want to connect—I'd love to hear from you.
+              </p>
+            </div>
+          </div>
+
+          <!-- Contact Info -->
+          <div class="reveal-fade-up space-y-8">
+            <div>
+              <h2 class="text-sm font-medium tracking-wider uppercase text-near-black mb-3">
+                Email
+              </h2>
+              <a
+                href="mailto:hello@artistname.com"
+                class="text-dark-gray hover:text-near-black transition-colors duration-300"
+              >
+                hello@artistname.com
+              </a>
+            </div>
+
+            <div>
+              <h2 class="text-sm font-medium tracking-wider uppercase text-near-black mb-3">
+                Studio Location
+              </h2>
+              <p class="text-dark-gray">
+                Brooklyn, New York<br />
+                <span class="text-sm">Studio visits by appointment</span>
+              </p>
+            </div>
+
+            <div>
+              <h2 class="text-sm font-medium tracking-wider uppercase text-near-black mb-3">
+                Follow Along
+              </h2>
+              <div class="flex gap-4">
+                <a
+                  href="#"
+                  class="text-dark-gray hover:text-near-black transition-colors duration-300"
+                  aria-label="Instagram"
+                >
+                  <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="currentColor" viewBox="0 0 24 24">
+                    <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/>
+                  </svg>
+                </a>
+                <a
+                  href="#"
+                  class="text-dark-gray hover:text-near-black transition-colors duration-300"
+                  aria-label="Pinterest"
+                >
+                  <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="currentColor" viewBox="0 0 24 24">
+                    <path d="M12 0c-6.627 0-12 5.372-12 12 0 5.084 3.163 9.426 7.627 11.174-.105-.949-.2-2.405.042-3.441.218-.937 1.407-5.965 1.407-5.965s-.359-.719-.359-1.782c0-1.668.967-2.914 2.171-2.914 1.023 0 1.518.769 1.518 1.69 0 1.029-.655 2.568-.994 3.995-.283 1.194.599 2.169 1.777 2.169 2.133 0 3.772-2.249 3.772-5.495 0-2.873-2.064-4.882-5.012-4.882-3.414 0-5.418 2.561-5.418 5.207 0 1.031.397 2.138.893 2.738.098.119.112.224.083.345l-.333 1.36c-.053.22-.174.267-.402.161-1.499-.698-2.436-2.889-2.436-4.649 0-3.785 2.75-7.262 7.929-7.262 4.163 0 7.398 2.967 7.398 6.931 0 4.136-2.607 7.464-6.227 7.464-1.216 0-2.359-.631-2.75-1.378l-.748 2.853c-.271 1.043-1.002 2.35-1.492 3.146 1.124.347 2.317.535 3.554.535 6.627 0 12-5.373 12-12 0-6.628-5.373-12-12-12z"/>
+                  </svg>
+                </a>
+              </div>
+            </div>
+          </div>
+
+          <!-- FAQ Preview -->
+          <div class="reveal-fade-up pt-8 border-t border-light-gray">
+            <h2 class="text-sm font-medium tracking-wider uppercase text-near-black mb-4">
+              Common Questions
+            </h2>
+            <div class="space-y-4 text-sm">
+              <details class="group">
+                <summary class="cursor-pointer text-dark-gray hover:text-near-black transition-colors duration-300 list-none flex justify-between items-center">
+                  Do you accept commissions?
+                  <svg class="w-4 h-4 transform group-open:rotate-180 transition-transform duration-300" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+                  </svg>
+                </summary>
+                <p class="mt-2 text-dark-gray pl-0">
+                  Yes, I accept a limited number of commissions each year.
+                  Please reach out with your vision and I'll let you know my availability.
+                </p>
+              </details>
+
+              <details class="group">
+                <summary class="cursor-pointer text-dark-gray hover:text-near-black transition-colors duration-300 list-none flex justify-between items-center">
+                  How long does shipping take?
+                  <svg class="w-4 h-4 transform group-open:rotate-180 transition-transform duration-300" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+                  </svg>
+                </summary>
+                <p class="mt-2 text-dark-gray pl-0">
+                  Prints typically ship within 5-7 business days. Original works
+                  require special packaging and ship within 2-3 weeks.
+                </p>
+              </details>
+
+              <details class="group">
+                <summary class="cursor-pointer text-dark-gray hover:text-near-black transition-colors duration-300 list-none flex justify-between items-center">
+                  Do you ship internationally?
+                  <svg class="w-4 h-4 transform group-open:rotate-180 transition-transform duration-300" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+                  </svg>
+                </summary>
+                <p class="mt-2 text-dark-gray pl-0">
+                  Yes, I ship worldwide. International shipping costs and times
+                  vary by location—please contact me for a quote.
+                </p>
+              </details>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right Column - Contact Form -->
+        <div class="reveal-fade-up">
+          <form
+            id="contact-form"
+            class="space-y-6"
+            action="https://formspree.io/f/YOUR_FORM_ID"
+            method="POST"
+          >
+            <div>
+              <label for="name" class="block text-sm font-medium tracking-wider uppercase text-near-black mb-2">
+                Name
+              </label>
+              <input
+                type="text"
+                id="name"
+                name="name"
+                required
+                class="w-full px-4 py-3 border border-medium-gray focus:border-near-black outline-none transition-colors duration-300 bg-white"
+                placeholder="Your name"
+              />
+            </div>
+
+            <div>
+              <label for="email" class="block text-sm font-medium tracking-wider uppercase text-near-black mb-2">
+                Email
+              </label>
+              <input
+                type="email"
+                id="email"
+                name="email"
+                required
+                class="w-full px-4 py-3 border border-medium-gray focus:border-near-black outline-none transition-colors duration-300 bg-white"
+                placeholder="your@email.com"
+              />
+            </div>
+
+            <div>
+              <label for="subject" class="block text-sm font-medium tracking-wider uppercase text-near-black mb-2">
+                Subject
+              </label>
+              <select
+                id="subject"
+                name="subject"
+                required
+                class="w-full px-4 py-3 border border-medium-gray focus:border-near-black outline-none transition-colors duration-300 bg-white appearance-none"
+              >
+                <option value="">Select a topic</option>
+                <option value="purchase">Purchasing Artwork</option>
+                <option value="commission">Commission Inquiry</option>
+                <option value="collaboration">Collaboration</option>
+                <option value="press">Press / Media</option>
+                <option value="other">Other</option>
+              </select>
+            </div>
+
+            <div>
+              <label for="message" class="block text-sm font-medium tracking-wider uppercase text-near-black mb-2">
+                Message
+              </label>
+              <textarea
+                id="message"
+                name="message"
+                rows="6"
+                required
+                class="w-full px-4 py-3 border border-medium-gray focus:border-near-black outline-none transition-colors duration-300 bg-white resize-none"
+                placeholder="Tell me about your inquiry..."
+              ></textarea>
+            </div>
+
+            <button
+              type="submit"
+              class="w-full btn btn-primary"
+            >
+              Send Message
+            </button>
+
+            <!-- Form Status Messages -->
+            <div id="form-status" class="hidden">
+              <p id="form-success" class="hidden text-green-600 text-sm text-center">
+                Thank you! Your message has been sent successfully.
+              </p>
+              <p id="form-error" class="hidden text-red-600 text-sm text-center">
+                Something went wrong. Please try again or email directly.
+              </p>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+</Layout>
+
+<script>
+  function initContactForm() {
+    const form = document.getElementById('contact-form') as HTMLFormElement;
+    const formStatus = document.getElementById('form-status');
+    const formSuccess = document.getElementById('form-success');
+    const formError = document.getElementById('form-error');
+
+    if (!form || !formStatus || !formSuccess || !formError) return;
+
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+
+      const submitBtn = form.querySelector('button[type="submit"]') as HTMLButtonElement;
+      const originalText = submitBtn.textContent;
+      submitBtn.textContent = 'Sending...';
+      submitBtn.disabled = true;
+
+      try {
+        const response = await fetch(form.action, {
+          method: 'POST',
+          body: new FormData(form),
+          headers: {
+            'Accept': 'application/json'
+          }
+        });
+
+        formStatus.classList.remove('hidden');
+
+        if (response.ok) {
+          formSuccess.classList.remove('hidden');
+          formError.classList.add('hidden');
+          form.reset();
+        } else {
+          formSuccess.classList.add('hidden');
+          formError.classList.remove('hidden');
+        }
+      } catch (error) {
+        formStatus.classList.remove('hidden');
+        formSuccess.classList.add('hidden');
+        formError.classList.remove('hidden');
+      }
+
+      submitBtn.textContent = originalText;
+      submitBtn.disabled = false;
+    });
+  }
+
+  document.addEventListener('DOMContentLoaded', initContactForm);
+  document.addEventListener('astro:page-load', initContactForm);
+</script>
+
+<style>
+  /* Custom select arrow */
+  select {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 24 24' stroke='%23737373'%3E%3Cpath stroke-linecap='round' stroke-linejoin='round' stroke-width='1.5' d='M19 9l-7 7-7-7'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 1rem center;
+    background-size: 1rem;
+    padding-right: 2.5rem;
+  }
+</style>
